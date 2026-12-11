@@ -1,0 +1,192 @@
+
+/* ESTILOS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f4f7;
+    color: #333333;
+}
+
+/* BARRA SUPERIOR */
+.topbar {
+    background-color: #183653;
+    color: white;
+    padding: 20px 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.brand h1 {
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.brand span {
+    font-size: 14px;
+    color: #d5dce5;
+}
+
+/* NAVEGACIÓN */
+.nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: white;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 3px;
+}
+
+.nav-menu a.active {
+    background-color: #315675;
+    color: white;
+}
+
+.nav-menu a:hover {
+    background-color: #315675;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+/* PANEL DEL FORMULARIO */
+.panel {
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #d9dee5;
+    border-radius: 5px;
+}
+
+.panel h2 {
+    color: #183653;
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.panel p {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* FORMULARIO CON CSS GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* CAMPOS */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    color: #333333;
+    font-weight: normal;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd2da;
+    border-radius: 4px;
+    background-color: white;
+    color: #333333;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #315f87;
+}
+
+/* BOTONES */
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.btn-primario,
+.btn-secundario {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-primario {
+    background-color: #244d70;
+    color: white;
+}
+
+.btn-secundario {
+    background-color: #e2e6eb;
+    color: #333333;
+}
+
+/* PIE DE PÁGINA */
+.footer {
+    background-color: #183653;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+/* DISEÑO PARA CELULARES */
+@media (max-width: 650px) {
+    .topbar {
+        padding: 18px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+    }
+
+    .nav-menu a {
+        display: block;
+    }
+}

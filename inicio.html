@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estacionamiento San Agustín | Vehículos Activos</title>
+  <link rel="stylesheet" href="css/inicio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Estacionamiento San Agustín</h1>
+    </div>
+    <nav class="nav-menu" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="inicio.html" class="active">Vehículos Activos</a>
+      <a href="registro_cliente.html">Registrar Entrada</a>
+      <a href="registro_tarifa.html">Tarifas</a>
+      <a href="calcular.html">Calculadora</a>
+      <a href="historial.php">Historial</a>
+    </nav>
+  </header>
+
+
+  <main class="container">
+    <section class="resumen-grid" aria-label="Indicadores de ocupación">
+      <article class="card">
+        <h3>Vehículos Dentro</h3>
+        <p id="activos-contador" style="font-size: 1.9rem; font-weight: 700; color: #111827;">0</p>
+        <p>Unidades en estancia activa</p>
+      </article>
+      <article class="card">
+        <h3>Cajones Libres</h3>
+        <p id="cajones-libres" style="font-size: 1.9rem; font-weight: 700; color: #1d4ed8;">30</p>
+        <p>Espacios disponibles para asignar</p>
+      </article>
+      <article class="card">
+        <h3>Regla de Cobro</h3>
+        <p style="font-size: 1.1rem; font-weight: 600; color: #111827;">Hora o fracción</p>
+        <p>Cálculo automático al registrar salida</p>
+      </article>
+    </section>
+
+
+    <section class="panel" aria-label="Vehículos activos en el estacionamiento">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+        <h2 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Vehículos Activos (Control de Salida)</h2>
+        <a href="registro_cliente.html" class="btn-primario">+ Nuevo Ingreso</a>
+      </div>
+
+
+      <div style="width: 100%; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+          <thead>
+            <tr style="background-color: #f9fafb; text-align: left;">
+              <th style="padding: 0.85rem 1rem; border-bottom: 1px solid #e5e7eb;">Folio</th>
+              <th style="padding: 0.85rem 1rem; border-bottom: 1px solid #e5e7eb;">Placa</th>
+              <th style="padding: 0.85rem 1rem; border-bottom: 1px solid #e5e7eb;">Cajón</th>
+              <th style="padding: 0.85rem 1rem; border-bottom: 1px solid #e5e7eb;">Categoría</th>
+              <th style="padding: 0.85rem 1rem; border-bottom: 1px solid #e5e7eb;">Hora Entrada</th>
+              <th style="padding: 0.85rem 1rem; border-bottom: 1px solid #e5e7eb;">Tiempo Transcurrido</th>
+              <th style="padding: 0.85rem 1rem; border-bottom: 1px solid #e5e7eb;">Estado</th>
+              <th style="padding: 0.85rem 1rem; border-bottom: 1px solid #e5e7eb;">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-vehiculos-activos">
+            <tr>
+              <td colspan="8" style="padding: 1rem; color: #6b7280;">No hay vehículos activos en este momento.</td>
