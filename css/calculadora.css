@@ -1,0 +1,127 @@
+
+/* ESTILOS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f4f8;
+    color: #263445;
+}
+
+/* ENCABEZADO */
+header {
+    background-color: #17365d;
+    color: white;
+    padding: 22px 5%;
+}
+
+header h1 {
+    margin-bottom: 18px;
+    font-size: 25px;
+}
+
+/* MENÚ */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    background-color: #294f7c;
+}
+
+/* CONTENEDOR */
+.contenedor {
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #dce2e9;
+}
+
+.contenedor h2 {
+    color: #17365d;
+    margin-bottom: 15px;
+}
+
+.contenedor p {
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+/* SELECTOR */
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bdc8d5;
+    border-radius: 5px;
+    font-size: 15px;
+    background-color: white;
+    color: #263445;
+}
+
+/* RESULTADO */
+.resultado {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #f5f8fc;
+    border: 1px solid #dce2e9;
+    border-radius: 7px;
+}
+
+.resultado h3 {
+    color: #17365d;
+    margin-bottom: 20px;
+}
+
+.resultado p {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e5eb;
+}
+
+.resultado h2 {
+    margin-top: 25px;
+}
+
+.resultado h1 {
+    color: #17365d;
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+/* DISEÑO RESPONSIVO */
+@media (max-width: 600px) {
+    .contenedor {
+        width: 95%;
+        padding: 20px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        padding: 10px;
+    }
+}

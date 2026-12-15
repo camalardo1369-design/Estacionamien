@@ -13,8 +13,8 @@ $resultado = $conexion->query($sql);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Estacionamiento San Agustín | Tarifas</title>
-
-    <link rel="stylesheet" href="css/registro.css">
+     
+    <link rel="stylesheet" href="css/registro_tarifa.css">
 </head>
 
 <body>
@@ -26,12 +26,12 @@ $resultado = $conexion->query($sql);
     </div>
 
     <nav class="nav-menu" aria-label="Navegación principal">
-        <a href="index.html">Inicio</a>
-        <a href="inicio.php">Vehículos Activos</a>
-        <a href="registro_cliente.html">Registrar Entrada</a>
-        <a href="registro_tarifa.php" class="active">Tarifas</a>
-        <a href="calcular.html">Calculadora</a>
-        <a href="historial.php">Historial</a>
+       <a href="index.html" class="active">Inicio</a>
+      <a href="inicio.php">Vehículos Activos</a>
+      <a href="registro_cliente.html">Registrar Entrada</a>
+      <a href="registro_tarifa.php">Tarifas</a>
+      <a href="calcular.php">Calculadora</a>
+      <a href="historial.php">Historial</a>
     </nav>
 </header>
 

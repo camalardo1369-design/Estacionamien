@@ -31,9 +31,12 @@ $resultado = $conexion->query($sql);
     </div>
 
     <nav class="menu">
-        <a href="inicio.php">Vehículos Activos</a>
-        <a href="registro_cliente.html">Registrar Entrada</a>
-        <a href="historial.php">Historial</a>
+      <a href="index.html" class="active">Inicio</a>
+      <a href="inicio.php">Vehículos Activos</a>
+      <a href="registro_cliente.html">Registrar Entrada</a>
+      <a href="registro_tarifa.php">Tarifas</a>
+      <a href="calcular.php">Calculadora</a>
+      <a href="historial.php">Historial</a>
     </nav>
 </header>
 
