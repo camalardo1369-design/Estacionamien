@@ -2,7 +2,7 @@
 <?php
 include("conexion.php");
 
-$sql = "SELECT v.folio, v.placa, v.cajon,
+$sql = "SELECT v.id_vehiculo, v.folio, v.placa, v.cajon,
                t.tipo_vehiculo,
                v.fecha_entrada, v.hora_entrada,
                v.fecha_salida, v.hora_salida,
@@ -23,29 +23,33 @@ $resultado = $conexion->query($sql);
     <title>Estacionamiento San Agustín | Historial</title>
     <link rel="stylesheet" href="css/inicio.css">
 </head>
+
 <body>
 
 <header class="topbar">
     <div class="brand">
         <h1>Estacionamiento San Agustín</h1>
+        <span>Control y administración de vehículos</span>
     </div>
 
     <nav class="menu">
-      <a href="index.html" class="active">Inicio</a>
-      <a href="inicio.php">Vehículos Activos</a>
-      <a href="registro_cliente.html">Registrar Entrada</a>
-      <a href="registro_tarifa.php">Tarifas</a>
-      <a href="calcular.php">Calculadora</a>
-      <a href="historial.php">Historial</a>
+        <a href="index.html">Inicio</a>
+        <a href="inicio.php">Vehículos Activos</a>
+        <a href="registro_cliente.html">Registrar Entrada</a>
+        <a href="registro_tarifa.php">Tarifas</a>
+        <a href="calcular.php">Calculadora</a>
+        <a href="historial.php" class="active">Historial</a>
     </nav>
 </header>
 
 <main class="container">
+
     <section class="panel">
+
         <h2>Historial de Vehículos</h2>
 
-        <div style="width:100%; overflow-x:auto;">
-            <table style="width:100%; border-collapse:collapse;">
+        <div class="tabla-contenedor">
+            <table>
                 <thead>
                     <tr>
                         <th>Folio</th>
@@ -57,36 +61,63 @@ $resultado = $conexion->query($sql);
                         <th>Fecha de salida</th>
                         <th>Hora de salida</th>
                         <th>Estado</th>
+                        <th>Acción</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <?php if ($resultado && $resultado->num_rows > 0): ?>
 
-                        <?php while ($vehiculo = $resultado->fetch_assoc()): ?>
-                            <tr>
-                                <td><?= htmlspecialchars($vehiculo['folio']) ?></td>
-                                <td><?= htmlspecialchars($vehiculo['placa']) ?></td>
-                                <td><?= htmlspecialchars($vehiculo['cajon']) ?></td>
-                                <td><?= htmlspecialchars($vehiculo['tipo_vehiculo']) ?></td>
-                                <td><?= htmlspecialchars($vehiculo['fecha_entrada']) ?></td>
-                                <td><?= htmlspecialchars($vehiculo['hora_entrada']) ?></td>
-                                <td><?= htmlspecialchars($vehiculo['fecha_salida']) ?></td>
-                                <td><?= htmlspecialchars($vehiculo['hora_salida']) ?></td>
-                                <td><?= htmlspecialchars($vehiculo['estado']) ?></td>
-                            </tr>
-                        <?php endwhile; ?>
+                <?php if ($resultado && $resultado->num_rows > 0): ?>
 
-                    <?php else: ?>
+                    <?php while ($vehiculo = $resultado->fetch_assoc()): ?>
+
                         <tr>
-                            <td colspan="9">No hay vehículos en el historial.</td>
+                            <td><?= htmlspecialchars($vehiculo['folio']) ?></td>
+                            <td><?= htmlspecialchars($vehiculo['placa']) ?></td>
+                            <td><?= htmlspecialchars($vehiculo['cajon']) ?></td>
+                            <td><?= htmlspecialchars($vehiculo['tipo_vehiculo']) ?></td>
+                            <td><?= htmlspecialchars($vehiculo['fecha_entrada']) ?></td>
+                            <td><?= htmlspecialchars($vehiculo['hora_entrada']) ?></td>
+                            <td><?= htmlspecialchars($vehiculo['fecha_salida']) ?></td>
+                            <td><?= htmlspecialchars($vehiculo['hora_salida']) ?></td>
+                            <td><?= htmlspecialchars($vehiculo['estado']) ?></td>
+
+                            <td>
+                                <form action="eliminar_registro.php" method="POST"
+                                    onsubmit="return confirm('¿Eliminar definitivamente este registro?');">
+
+                                    <input type="hidden" name="id_vehiculo"
+                                        value="<?= $vehiculo['id_vehiculo'] ?>">
+
+                                    <button type="submit" class="btn-salida">
+                                        Eliminar
+                                    </button>
+
+                                </form>
+                            </td>
                         </tr>
-                    <?php endif; ?>
+
+                    <?php endwhile; ?>
+
+                <?php else: ?>
+
+                    <tr>
+                        <td colspan="10">No hay vehículos en el historial.</td>
+                    </tr>
+
+                <?php endif; ?>
+
                 </tbody>
             </table>
         </div>
+
     </section>
+
 </main>
+
+<footer>
+    Estacionamiento San Agustín | Sistema de administración
+</footer>
 
 </body>
 </html>
